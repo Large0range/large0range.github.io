@@ -1,5 +1,5 @@
-import { color, Fn, If, instanceIndex, instancedArray, texture, textureLoad, textureStore, uint, uniform, uvec2, vec2, vec4, bool, Loop, atomicAdd, atomicSub, atomicStore, float, uv, oscSine, time, Break, vec3, screenUV } from "three/tsl";
-import { Camera, Mesh, MeshBasicNodeMaterial, OrthographicCamera, PlaneGeometry, Scene, StorageTexture, Vector2, WebGPURenderer } from "three/webgpu";
+import { Fn, If, vec2, vec4, Loop, float, time, Break, vec3, screenUV } from "three/tsl";
+import { Mesh, MeshBasicNodeMaterial, OrthographicCamera, PlaneGeometry, Scene, WebGPURenderer } from "three/webgpu";
 
 export async function initMandelBrot(container) {
   // ------------ SETUP RENDERER --------------------
@@ -50,38 +50,6 @@ export async function initMandelBrot(container) {
     let finalColor = vec4(vec3(iter.div(500)), 1).toVar();
     return finalColor;
   })();
-
-  const julia = Fn( () => {
-
-	// Scale and center screen UV coordinates
-	const z = screenUV.sub( 0.5 ).mul( 3.0 );
-
-	// Animate the complex constant c over time
-	const c = vec2( time.cos().mul( 0.3 ).sub( 0.7 ), time.sin().mul( 0.2 ).add( 0.27015 ) );
-	const iterations = float( 0.0 );
-
-	// Loop 32 times to calculate the fractal escape depth
-	Loop( 32, ( { i } ) => {
-
-		// Complex number square: z = z^2 + c
-		const x = z.x.mul( z.x ).sub( z.y.mul( z.y ) );
-		const y = z.x.mul( z.y ).mul( 2.0 );
-		z.assign( vec2( x, y ).add( c ) );
-
-		// Break early if the point escapes the threshold
-		If( z.length().greaterThan( 2.0 ), () => {
-
-			iterations.assign( i.toFloat() );
-			Break();
-
-		} );
-
-	} );
-
-	// Return normalized value based on loop iterations
-	return iterations.div( 32.0 );
-
-  } )();
 
   // ------------ SETUP SCENE ----------------------
   const scene = new Scene();

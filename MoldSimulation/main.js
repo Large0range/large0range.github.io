@@ -1,8 +1,7 @@
 import * as THREE from 'three';
 
-import splatMatFragSrc from './splatmat.frag.glsl?raw'
-import { atomicAdd, atomicLoad, atomicStore, float, Fn, instancedArray, instanceIndex, radians, texture, textureStore, uint, uvec2, vec4, vec2, cos, sin, atan, If, uniform, hash, round } from 'three/tsl';
-import { MeshBasicNodeMaterial, StorageTexture, Vector2, WebGPURenderer } from 'three/webgpu';
+import { atomicAdd, atomicLoad, atomicStore, float, Fn, instancedArray, instanceIndex, texture, textureStore, uint, uvec2, vec4, vec2, cos, sin, atan, If, uniform, hash, round } from 'three/tsl';
+import { MeshBasicNodeMaterial, StorageTexture, WebGPURenderer } from 'three/webgpu';
 
 // -------------- TUNABLES -----------------------------
 let WIDTH = 1280;
@@ -141,6 +140,7 @@ export async function initSlimeMold(container) {
 
   const clearTrailMapNode = Fn(() => {
     atomicStore(trailMap.element(instanceIndex), uint(0));
+
   })().compute(WIDTH * HEIGHT);
 
 
@@ -150,16 +150,14 @@ export async function initSlimeMold(container) {
 
   const plane = new THREE.PlaneGeometry(2, 2);
   const material = new MeshBasicNodeMaterial();
-  material.colorNode = texture(trailMapTexture);// color('black');
+  material.colorNode = texture(trailMapTexture);
   const mesh = new THREE.Mesh(plane, material);
   scene.add(mesh);
   mesh.frustumCulled = false;
 
 
-  //await renderer.computeAsync(createAgentNode);
 
   renderer.setAnimationLoop((now) => {
-    //renderer.compute(agentNode, [count, 1, 1]);
     frame.value = (frame.value + 1) % 5000;
     renderer.compute(agentNode);
     renderer.compute(trailMapTextureNode);

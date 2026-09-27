@@ -1,5 +1,5 @@
-import { color, Fn, If, instanceIndex, instancedArray, texture, textureLoad, textureStore, uint, uniform, uvec2, vec2, vec4, bool, Loop, atomicAdd, atomicSub, atomicStore, float } from "three/tsl";
-import { Camera, Mesh, MeshBasicNodeMaterial, OrthographicCamera, PlaneGeometry, Scene, StorageTexture, Vector2, WebGPURenderer } from "three/webgpu";
+import { Fn, If, instanceIndex, instancedArray, texture, textureStore, uint, uniform, uvec2, vec4, bool, Loop, atomicAdd, atomicSub, atomicStore, float } from "three/tsl";
+import { Mesh, MeshBasicNodeMaterial, OrthographicCamera, PlaneGeometry, Scene, StorageTexture, Vector2, WebGPURenderer } from "three/webgpu";
 
 
 const PARTICLES_PER_CLICK = 200;
@@ -46,9 +46,6 @@ export async function initFallingSand(container) {
   container.appendChild(renderer.domElement);
 
   //-------- SETUP SIMULATION -----------
-  //WIDTH = window.innerWidth;
-  //HEIGHT = window.innerHeight;
-
   const displayTexture = new StorageTexture(WIDTH, HEIGHT);
 
   let addSide = Math.sqrt(PARTICLES_PER_CLICK);
